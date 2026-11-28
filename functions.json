@@ -1,0 +1,126 @@
+{
+  "functions": [
+    {
+      "id": "ASK",
+      "name": "ASK",
+      "description": "اسأل جيميناي أي سؤال أو اطلب تحليل بيانات من خلية أو نطاق خلايا.",
+      "helpUrl": "https://ai.google.dev/",
+      "result": {
+        "type": "string",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "prompt",
+          "description": "السؤال أو الأمر المطلوب (مثال: لخص هذا النص في 5 كلمات)",
+          "type": "string",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "context",
+          "description": "خلية أو نطاق خلايا اختياري للتحليل (مثال: A2 أو A1:C10)",
+          "type": "any",
+          "dimensionality": "matrix",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "TRANSLATE",
+      "name": "TRANSLATE",
+      "description": "ترجمة نص خلية إلى أي لغة بدقة عالية.",
+      "helpUrl": "https://ai.google.dev/",
+      "result": {
+        "type": "string",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "description": "الخلية أو النص المراد ترجمته",
+          "type": "string",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "targetLanguage",
+          "description": "اللغة المطلوبة (مثال: Arabic أو English أو Kurdish)",
+          "type": "string",
+          "dimensionality": "scalar"
+        }
+      ]
+    },
+    {
+      "id": "EXTRACT",
+      "name": "EXTRACT",
+      "description": "استخراج معلومة محددة من نص (مثل رقم هاتف أو رقم فاتورة أو اسم دواء).",
+      "helpUrl": "https://ai.google.dev/",
+      "result": {
+        "type": "string",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "description": "النص أو الخلية المصدر",
+          "type": "string",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "whatToExtract",
+          "description": "ما تريد استخراجه (مثال: رقم الفاتورة فقط)",
+          "type": "string",
+          "dimensionality": "scalar"
+        }
+      ]
+    },
+    {
+      "id": "CLEAN",
+      "name": "CLEAN",
+      "description": "تنظيف وتنسيق النصوص وتصحيح الأخطاء الإملائية أو توحيد الأسماء.",
+      "helpUrl": "https://ai.google.dev/",
+      "result": {
+        "type": "string",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "description": "الخلية أو النص المراد تنظيفه",
+          "type": "string",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "instruction",
+          "description": "تعليمات إضافية اختيارية (مثال: إزالة المسافات الزائدة وتوحيد الاسم)",
+          "type": "string",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "CLASSIFY",
+      "name": "CLASSIFY",
+      "description": "تصنيف نص خلية ضمن فئات محددة (مثال: صيدلية، مذخر، مستشفى).",
+      "helpUrl": "https://ai.google.dev/",
+      "result": {
+        "type": "string",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "description": "النص أو الخلية المراد تصنيفها",
+          "type": "string",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "categories",
+          "description": "الفئات المسموحة مفصولة بفاصلة (مثال: صيدلية، مذخر، عيادة، أخرى)",
+          "type": "string",
+          "dimensionality": "scalar"
+        }
+      ]
+    }
+  ]
+}
