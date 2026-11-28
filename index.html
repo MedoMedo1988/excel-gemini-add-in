@@ -32,7 +32,7 @@
     header {
       background: linear-gradient(135deg, #1a73e8, #6366f1);
       color: #fff;
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -40,7 +40,7 @@
     }
     header h1 {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -51,25 +51,27 @@
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11.5px;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.28); }
     .settings-panel {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+      max-height: 55vh;
+      overflow-y: auto;
     }
     .settings-panel.open { display: flex; }
-    label { font-size: 11.5px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; }
+    label { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 2px; }
     input[type="password"], input[type="text"], select, textarea {
       width: 100%;
-      padding: 7px 9px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 7px;
       font-size: 12.5px;
@@ -82,7 +84,7 @@
       color: #fff;
       border: none;
       border-radius: 7px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -99,26 +101,31 @@
     .btn-danger { background: var(--danger); }
     .quick-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 10px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 5px;
+      padding: 6px 8px;
       background: #fff;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
+      scrollbar-width: thin;
     }
     .chip {
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
-      border-radius: 16px;
-      padding: 4px 9px;
-      font-size: 11.5px;
+      border-radius: 14px;
+      padding: 4px 8px;
+      font-size: 11px;
       cursor: pointer;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .chip:hover { background: #dbeafe; }
     .chat-box {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 220px;
       overflow-y: auto;
       padding: 10px;
       display: flex;
@@ -128,15 +135,17 @@
     .msg {
       padding: 9px 11px;
       border-radius: 10px;
-      line-height: 1.55;
+      line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
-      max-width: 95%;
+      max-width: 100%;
+      font-size: 13px;
     }
     .msg.user {
       background: #e0f2fe;
       align-self: flex-start;
       border-bottom-right-radius: 2px;
+      max-width: 92%;
     }
     .msg.ai {
       background: #fff;
@@ -153,6 +162,7 @@
       text-align: left;
       font-family: Consolas, monospace;
       font-size: 12px;
+      overflow-x: auto;
     }
     .formula-actions {
       display: flex;
@@ -163,23 +173,34 @@
     .composer {
       background: #fff;
       border-top: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
+    }
+    .composer-row {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+    }
+    .composer-row textarea {
+      flex: 1;
+      resize: none;
+      min-height: 36px;
+      max-height: 80px;
     }
     .checkbox-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
     }
     .checkbox-row label {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       margin: 0;
       cursor: pointer;
       color: var(--text);
@@ -260,12 +281,14 @@
     <div class="checkbox-row">
       <label>
         <input type="checkbox" id="chkIncludeSelection" checked />
-        إرفاق الخلايا المحددة مع سؤالي تلقائياً
+        إرفاق الخلايا المحددة تلقائياً
       </label>
-      <button id="btnClearChat" class="btn btn-outline" style="padding: 3px 7px; font-size: 11px;">مسح الشات</button>
+      <button id="btnClearChat" class="btn btn-outline" style="padding: 2px 7px; font-size: 10.5px;">مسح الشات</button>
     </div>
-    <textarea id="txtPrompt" rows="2" placeholder="اكتب طلبك هنا... مثلاً: اكتب معادلة تجمع العمود C بشرط أن يكون العمود A أكبر من 100"></textarea>
-    <button id="btnSend" class="btn" style="width: 100%;">إرسال إلى جيميناي ✨</button>
+    <div class="composer-row">
+      <textarea id="txtPrompt" rows="2" placeholder="اكتب طلبك هنا..."></textarea>
+      <button id="btnSend" class="btn" style="height: 44px; padding: 0 12px;">إرسال ✨</button>
+    </div>
   </div>
 
   <script>
@@ -316,8 +339,11 @@
     document.getElementById("btnSaveSettings").addEventListener("click", () => {
       localStorage.setItem(window.GEMINI_STORAGE_KEYS.API_KEY, txtApiKey.value.trim());
       localStorage.setItem(window.GEMINI_STORAGE_KEYS.MODEL, ddlModel.value.trim());
-      settingsStatus.textContent = "✅ تم حفظ الإعدادات بنجاح (تعمل للوحة الجانبية والمعادلات معاً)";
-      setTimeout(() => { settingsStatus.textContent = ""; }, 3500);
+      settingsStatus.textContent = "✅ تم حفظ الإعدادات بنجاح";
+      setTimeout(() => {
+        settingsStatus.textContent = "";
+        settingsPanel.classList.remove("open");
+      }, 700);
     });
 
     document.getElementById("btnClearCache").addEventListener("click", () => {
